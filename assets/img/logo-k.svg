@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Konyu Coffee and Space">
+  <rect width="96" height="96" rx="24" fill="#0c2f22"/>
+  <g fill="#f4ead3">
+    <rect x="18" y="18" width="17" height="60" rx="6"/>
+    <path d="M35 48C40 31 53 21 74 21v17C57 38 45 42 35 48Z"/>
+    <path d="M35 48C40 65 53 75 74 75V58C57 58 45 54 35 48Z"/>
+  </g>
+</svg>

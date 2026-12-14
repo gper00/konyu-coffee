@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Konyu">
+  <g fill="#f4ead3">
+    <rect x="14" y="12" width="20" height="72" rx="7"/>
+    <path d="M34 48C40 27 55 15 80 15v20C60 35 46 40 34 48Z"/>
+    <path d="M34 48C40 69 55 81 80 81V61C60 61 46 56 34 48Z"/>
+  </g>
+</svg>

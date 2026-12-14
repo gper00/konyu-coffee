@@ -1,0 +1,420 @@
+/* Lapisan visual dan gerak. Dimuat setelah style.css.
+   Semua state awal animasi hanya aktif kalau kelas .has-motion ada,
+   jadi konten tetap terbaca kalau JS atau GSAP gagal. */
+
+/* ---------- Label kecil vertikal di hero ---------- */
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: center;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.hero__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero__meta span + span::before {
+  content: "";
+  width: 1.5rem;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+/* ---------- Hero: baris judul dan bingkai arch ---------- */
+
+.hero h1 {
+  font-size: clamp(2.3rem, 5.6vw, 4rem);
+  max-width: 20ch;
+}
+
+@media (min-width: 900px) {
+  .hero__grid {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+
+.hero h1 .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.hero h1 .line > span {
+  display: inline-block;
+}
+
+.hero__frame {
+  overflow: hidden;
+  border-radius: 999px 999px 0 0;
+}
+
+.hero__frame img {
+  border-radius: 0;
+}
+
+/* ---------- Marquee ---------- */
+
+.marquee {
+  overflow: hidden;
+  background: #5c7459;
+  color: #fbf9f3;
+  border-block: 1px solid rgba(44, 51, 43, 0.18);
+  padding-block: 0.9rem;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+}
+
+.marquee:hover .marquee__track,
+.marquee:focus-within .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__group {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  font-variation-settings: "SOFT" 40, "WONK" 1;
+  white-space: nowrap;
+}
+
+.marquee__group span::after {
+  content: "·";
+  margin-left: 2.5rem;
+  opacity: 0.55;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Kartu menu berfoto ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.card {
+  display: grid;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.card__media {
+  position: relative;
+  overflow: hidden;
+  background: #fbfaf6;
+  border: 1px solid var(--line);
+  border-radius: 999px 999px 2px 2px;
+}
+
+.card__media img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .card__media img,
+.card:focus-visible .card__media img {
+  transform: scale(1.05);
+}
+
+.card__body {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.card__name {
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  font-variation-settings: "SOFT" 30, "WONK" 1;
+  letter-spacing: -0.01em;
+}
+
+.card__price {
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--rust);
+  white-space: nowrap;
+}
+
+.card__desc {
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+/* ---------- Grid menu penuh (halaman menu) ---------- */
+
+.dish-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+.dish {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.dish__media {
+  position: relative;
+  overflow: hidden;
+  background: #fbfaf6;
+  border: 1px solid var(--line);
+}
+
+.dish__media img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dish:hover .dish__media img {
+  transform: scale(1.04);
+}
+
+.dish__tag {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 0.35rem 0.7rem;
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+
+.dish__name {
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  font-variation-settings: "SOFT" 30, "WONK" 1;
+  margin: 0;
+}
+
+.dish__desc {
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  max-width: 34ch;
+}
+
+/* ---------- Navigasi kategori menu ---------- */
+
+.menu-nav {
+  position: sticky;
+  top: 4.25rem;
+  z-index: 40;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.menu-nav__inner {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-block: 0.6rem;
+  scrollbar-width: none;
+}
+
+.menu-nav__inner::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex: none;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.chip:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.chip[aria-current="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 2px;
+}
+
+main section[id] {
+  scroll-margin-top: 8.5rem;
+}
+
+/* ---------- Tanda favorit ---------- */
+
+.dish__fav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.55rem;
+}
+
+/* ---------- Band foto lebar ---------- */
+
+.band {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.band img {
+  width: 100%;
+  height: clamp(320px, 52vw, 560px);
+  object-fit: cover;
+  display: block;
+  opacity: 0.92;
+}
+
+.band__caption {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 1.25rem;
+  right: var(--gutter);
+  color: #fbf9f3;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 12px rgba(20, 24, 20, 0.6);
+}
+
+/* ---------- Galeri ruang ---------- */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.gallery figure {
+  margin: 0;
+  overflow: hidden;
+  background: #fbfaf6;
+  border: 1px solid var(--line);
+}
+
+.gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: 4 / 5;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery figure:hover img {
+  transform: scale(1.03);
+}
+
+.gallery figure:first-child {
+  grid-column: 1 / -1;
+}
+
+.gallery figure:first-child img {
+  aspect-ratio: 16 / 9;
+  border-radius: 999px 999px 0 0;
+}
+
+/* ---------- State awal animasi ---------- */
+
+.has-motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.has-motion [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+  }
+
+  .has-motion [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .card__media img,
+  .dish__media img,
+  .gallery img {
+    transition: none;
+  }
+}
+
+@media (max-width: 559px) {
+  .card__body {
+    display: grid;
+    gap: 0.15rem;
+  }
+}
+
+@media (min-width: 760px) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dish-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gallery figure:first-child {
+    grid-column: 1 / -1;
+  }
+}

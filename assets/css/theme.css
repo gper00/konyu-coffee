@@ -1,0 +1,604 @@
+/* Identitas Konyu: hijau hutan, krem, glass, rounded.
+   Dimuat paling akhir supaya menimpa token dan permukaan di style.css. */
+
+:root {
+  --paper: #0c2f22;
+  --paper-deep: #0a281c;
+  --ink: #f4ead3;
+  --ink-soft: rgba(244, 234, 211, 0.72);
+  --sage: #a9c096;
+  --rust: #cfe08a;
+
+  --line: rgba(244, 234, 211, 0.14);
+  --line-strong: rgba(244, 234, 211, 0.3);
+
+  --leaf: #2f6b48;
+  --lime: #cfe08a;
+  --cream: #f4ead3;
+
+  --glass: rgba(18, 62, 44, 0.55);
+  --glass-strong: rgba(14, 52, 36, 0.78);
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --radius-sm: 14px;
+}
+
+body {
+  background:
+    radial-gradient(1200px 620px at 78% -8%, rgba(207, 224, 138, 0.1), transparent 62%),
+    radial-gradient(900px 520px at 6% 12%, rgba(47, 107, 72, 0.5), transparent 60%),
+    var(--paper);
+  background-attachment: fixed;
+}
+
+h1,
+h2 {
+  letter-spacing: -0.025em;
+}
+
+.eyebrow {
+  color: var(--lime);
+  letter-spacing: 0.18em;
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  background: var(--cream);
+  color: var(--paper);
+  border-radius: 0 0 12px 0;
+}
+
+/* ---------- Header kaca ---------- */
+
+.site-header {
+  background: rgba(12, 47, 34, 0.72);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header__inner {
+  min-height: 4.5rem;
+}
+
+.brand__mark {
+  width: 2.1rem;
+  height: 2.1rem;
+}
+
+.brand__name {
+  color: var(--cream);
+}
+
+.brand__sub {
+  color: var(--ink-soft);
+}
+
+.nav__link {
+  color: var(--ink-soft);
+}
+
+.nav__link:hover,
+.nav__link[aria-current="page"] {
+  color: var(--cream);
+}
+
+.mobile-nav {
+  background: rgba(10, 40, 28, 0.96);
+  backdrop-filter: blur(14px);
+}
+
+.mobile-nav__list a {
+  color: var(--cream);
+}
+
+/* ---------- Tombol ---------- */
+
+.btn {
+  background: var(--cream);
+  color: #10352a;
+  border-color: transparent;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.btn:hover {
+  background: #fff8e8;
+}
+
+.btn--ghost {
+  background: rgba(244, 234, 211, 0.06);
+  color: var(--cream);
+  border-color: var(--line-strong);
+  box-shadow: none;
+  backdrop-filter: blur(6px);
+}
+
+.btn--ghost:hover {
+  background: rgba(244, 234, 211, 0.14);
+  border-color: var(--cream);
+}
+
+.btn--wa {
+  background: var(--lime);
+  color: #10352a;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+}
+
+.btn--wa:hover {
+  background: #dcf0a0;
+}
+
+/* ---------- Permukaan kaca ---------- */
+
+.strip__item,
+.card,
+.dish__media,
+.proof,
+.section--deep .menu-cta,
+.use-case,
+.visit__col {
+  border-radius: var(--radius-md);
+}
+
+.strip {
+  background: transparent;
+}
+
+.strip__grid {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  padding: 0.25rem;
+}
+
+.strip__item {
+  border-radius: var(--radius-sm);
+  padding: 1.1rem 1.35rem;
+}
+
+.strip__label {
+  color: var(--lime);
+}
+
+.strip__value {
+  color: var(--cream);
+}
+
+.section--deep {
+  background: linear-gradient(180deg, rgba(9, 36, 25, 0.72), rgba(9, 36, 25, 0.38));
+  border-block: 1px solid var(--line);
+}
+
+.proof {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+  padding: 1.5rem 1.75rem;
+}
+
+.proof__score {
+  color: var(--lime);
+}
+
+.card__media,
+.dish__media {
+  border-radius: var(--radius-md);
+  background: rgba(244, 234, 211, 0.06);
+  border: 1px solid var(--line);
+}
+
+.card__media {
+  border-radius: var(--radius-md);
+}
+
+.card__price,
+.dish__tag {
+  color: var(--paper);
+  background: var(--lime);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  font-weight: 600;
+}
+
+.dish__tag {
+  border-radius: 0 12px 0 0;
+  left: 0;
+  bottom: 0;
+}
+
+.dish__fav {
+  background: rgba(12, 47, 34, 0.72);
+  color: var(--lime);
+  border-radius: 10px 0 12px 0;
+  backdrop-filter: blur(8px);
+}
+
+.card__name,
+.dish__name {
+  color: var(--cream);
+}
+
+.card__desc,
+.dish__desc {
+  color: var(--ink-soft);
+}
+
+.card:hover .card__media img {
+  transform: scale(1.05);
+}
+
+/* ---------- Navigasi kategori ---------- */
+
+.menu-nav {
+  background: rgba(12, 47, 34, 0.82);
+  border-bottom: 1px solid var(--line);
+}
+
+.chip {
+  border-color: var(--line-strong);
+  color: var(--ink-soft);
+  background: rgba(244, 234, 211, 0.05);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+
+.chip:hover {
+  color: var(--cream);
+  border-color: var(--cream);
+}
+
+.chip[aria-current="true"] {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--paper);
+}
+
+/* ---------- Hero ---------- */
+
+.hero h1 {
+  color: var(--cream);
+}
+
+.hero__sub {
+  color: var(--ink-soft);
+}
+
+.hero__frame {
+  border-radius: 280px 280px var(--radius-lg) var(--radius-lg);
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+}
+
+.hero__caption,
+.hero__meta,
+.hero__meta span {
+  color: var(--ink-soft);
+}
+
+.hero__meta span + span::before {
+  background: var(--line-strong);
+}
+
+/* ---------- Marquee ---------- */
+
+.marquee {
+  background: var(--lime);
+  color: #0d3527;
+  border-color: transparent;
+}
+
+/* ---------- Band dan galeri ---------- */
+
+.band img {
+  opacity: 1;
+}
+
+.band__caption {
+  background: rgba(12, 47, 34, 0.5);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  left: 1.25rem;
+  right: auto;
+  bottom: 1.25rem;
+  display: inline-block;
+}
+
+.gallery figure {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: rgba(244, 234, 211, 0.05);
+}
+
+.gallery figure:first-child img {
+  border-radius: var(--radius-md);
+}
+
+/* ---------- Slider galeri ---------- */
+
+.slider {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+}
+
+.slider__viewport {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 0.25rem;
+  border-radius: var(--radius-lg);
+}
+
+.slider__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.slider__slide {
+  flex: 0 0 78%;
+  scroll-snap-align: center;
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: rgba(244, 234, 211, 0.05);
+}
+
+.slider__slide img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slider__slide:hover img {
+  transform: scale(1.03);
+}
+
+.slider__slide figcaption {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  background: rgba(10, 40, 28, 0.6);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.75rem;
+  color: var(--cream);
+  backdrop-filter: blur(8px);
+}
+
+.slider__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.slider__btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(244, 234, 211, 0.06);
+  color: var(--cream);
+  backdrop-filter: blur(8px);
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.slider__btn:hover {
+  background: rgba(244, 234, 211, 0.16);
+  border-color: var(--cream);
+}
+
+.slider__btn:disabled {
+  opacity: 0.4;
+}
+
+.slider__bar {
+  flex: 1;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(244, 234, 211, 0.16);
+  overflow: hidden;
+}
+
+.slider__bar span {
+  display: block;
+  height: 100%;
+  width: 20%;
+  border-radius: 999px;
+  background: var(--lime);
+  transition: transform 220ms ease-out;
+}
+
+.slider__count {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 760px) {
+  .slider__slide {
+    flex-basis: 46%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slider__viewport {
+    scroll-behavior: auto;
+  }
+
+  .slider__slide img {
+    transition: none;
+  }
+}
+
+/* ---------- Peta ---------- */
+
+.map-card {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--glass);
+  padding: 0.6rem;
+}
+
+.map-card iframe {
+  display: block;
+  width: 100%;
+  height: clamp(280px, 42vw, 420px);
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 8px);
+  filter: saturate(0.9) contrast(1.02);
+}
+
+.map-card__note {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  padding: 0.7rem 0.5rem 0;
+}
+
+/* ---------- Lokasi: bab krem terbalik ---------- */
+
+.lokasi {
+  background: var(--cream);
+  color: #10352a;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+
+.lokasi .eyebrow {
+  color: #2f6b48;
+}
+
+.lokasi p {
+  color: rgba(16, 53, 42, 0.78);
+}
+
+.lokasi__facts div {
+  border-top-color: rgba(16, 53, 42, 0.2);
+}
+
+.lokasi__facts dt {
+  color: #2f6b48;
+}
+
+.lokasi__facts dd {
+  color: #10352a;
+}
+
+.lokasi .btn {
+  background: #10352a;
+  color: var(--cream);
+  border-color: #10352a;
+  box-shadow: none;
+}
+
+.lokasi .btn:hover {
+  background: #1a4a37;
+}
+
+.lokasi .btn--ghost {
+  background: transparent;
+  color: #10352a;
+  border-color: rgba(16, 53, 42, 0.35);
+}
+
+.lokasi .btn--ghost:hover {
+  background: rgba(16, 53, 42, 0.08);
+}
+
+.lokasi a {
+  color: #10352a;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: rgba(9, 36, 25, 0.85);
+  border-top: 1px solid var(--line);
+}
+
+.site-footer h3,
+.footer__col h3 {
+  color: var(--lime);
+}
+
+.footer__note {
+  color: var(--ink-soft);
+}
+
+/* ---------- WhatsApp FAB ---------- */
+
+.wa-fab {
+  border-radius: 999px;
+  background: var(--lime);
+  color: #10352a;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Lain-lain ---------- */
+
+.menu-note {
+  border-left-color: var(--lime);
+  color: var(--ink-soft);
+}
+
+.menu-more {
+  border-bottom-color: var(--lime);
+  color: var(--cream);
+}
+
+.fineprint {
+  color: var(--ink-soft);
+}
+
+.hours th,
+.hours td {
+  border-bottom-color: var(--line);
+}
+
+.phone a {
+  border-bottom-color: var(--line-strong);
+}
+
+.use-case,
+.visit__col {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  padding: 1.5rem;
+  backdrop-filter: blur(12px);
+}
+
+.page-head {
+  border-bottom-color: var(--line);
+}
+
+.page-head h1 {
+  color: var(--cream);
+}
+
+/* ---------- Foto produk tetap terang di atas hijau ---------- */
+
+.dish__media img,
+.card__media img,
+.slider__slide img {
+  background: #f4ead3;
+}
