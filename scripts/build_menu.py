@@ -131,7 +131,17 @@ HTML = f"""<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Menu dan Harga, Konyu Coffee &amp; Space Mataram</title>
   <meta name="description" content="Menu lengkap Konyu Coffee &amp; Space Mataram: signature, espresso based, ice coffee, mocktail, salad, brunch, snack, ricebowl, dan pasta. Semua dengan foto dan harga.">
-  <meta name="theme-color" content="#f7f4ec">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Konyu Coffee &amp; Space">
+  <meta property="og:title" content="Konyu Coffee &amp; Space, Mataram">
+  <meta property="og:description" content="Menu, suasana, dan lokasi Konyu. Buka setiap hari mulai 08.00.">
+  <meta property="og:image" content="https://gper00.github.io/konyu-coffee/assets/img/hero-interior.jpg">
+  <meta property="og:image:width" content="1248">
+  <meta property="og:image:height" content="832">
+  <meta property="og:url" content="https://gper00.github.io/konyu-coffee/menu.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0c2f22">
   <link rel="icon" type="image/svg+xml" href="assets/img/logo-k.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -202,7 +212,7 @@ HTML = f"""<!DOCTYPE html>
       <div class="wrap menu-cta">
         <h2>Pesan sebelum sampai.</h2>
         <p>Kirim daftar pesanan lewat WhatsApp. Sebutkan nama, jumlah, dan jam pengambilan, supaya makanan dan minuman bisa disiapkan mendekati jam itu.</p>
-        <p class="fineprint">Harga di halaman ini diambil dari menu resmi kedai tahun 2022 dan bisa sudah berubah. Menu aslinya memakai satuan K, di sini ditulis lengkap.</p>
+        <p class="fineprint">Harga minuman dan makanan di halaman ini diambil dari menu resmi kedai tahun 2022 dan bisa sudah berubah. Menu aslinya memakai satuan K, di sini ditulis lengkap. Harga dan ketersediaan makanan belum dikonfirmasi pemilik, tanyakan lewat WhatsApp sebelum pesan.</p>
         <div class="menu-cta__actions">
           <a class="btn" href="https://wa.me/6281339299699?text=Halo%20Konyu%2C%20saya%20mau%20pesan.">Pesan lewat WhatsApp</a>
           <a class="btn btn--ghost" href="kunjungi.html">Lihat lokasi dan jam</a>
@@ -218,6 +228,17 @@ HTML = f"""<!DOCTYPE html>
           <span class="brand__name">Konyu</span>
           <span class="brand__sub">Coffee &amp; Space</span>
           <p class="footer__address">Jl. Catur Warga, Pejanggik, Kota Mataram, NTB 83126.</p>
+        <div class="social" aria-label="Konyu di media sosial">
+          <a class="social__btn" href="https://www.instagram.com/konyu.coffee/" aria-label="Instagram Konyu" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a class="social__btn" href="https://wa.me/6281339299699?text=Halo%20Konyu%2C%20saya%20mau%20pesan." aria-label="WhatsApp Konyu" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"/><path d="M8.6 8.4c.3-.6 1.2-.5 1.4.1l.6 1.4c.1.3 0 .6-.2.8l-.5.5c.7 1.4 1.8 2.5 3.2 3.2l.5-.5c.2-.2.5-.3.8-.2l1.4.6c.6.2.7 1.1.1 1.4-1.2.6-2.7.2-4-.7a11 11 0 0 1-3.6-3.6c-.8-1.3-.9-2.4.3-3Z" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a class="social__btn" href="https://www.google.com/maps/search/?api=1&amp;query=Konyu+Coffee+%26+Space+Mataram" aria-label="Konyu di Google Maps" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          </a>
+        </div>
         </div>
 
         <div class="footer__col">
@@ -233,6 +254,7 @@ HTML = f"""<!DOCTYPE html>
         <div class="footer__col">
           <h3>Kontak</h3>
           <ul>
+            <li><a href="https://www.instagram.com/konyu.coffee/" rel="noopener">Instagram @konyu.coffee</a></li>
             <li><a href="https://wa.me/6281339299699?text=Halo%20Konyu%2C%20saya%20mau%20pesan.">WhatsApp</a></li>
             <li><a href="tel:+6281339299699">+62 813-3929-9699</a></li>
             <li>Buka setiap hari, mulai 08.00</li>
@@ -241,7 +263,7 @@ HTML = f"""<!DOCTYPE html>
       </div>
 
       <div class="footer__note">
-        <p>Demo situs, bukan situs resmi Konyu. Foto produk diambil dari menu resmi Konyu 2022, foto ruang adalah ilustrasi. Data bertanda * berasal dari Google Maps atau artikel daring, belum dikonfirmasi pemilik.</p>
+        <p>Demo situs, bukan situs resmi Konyu. Foto produk diambil dari menu resmi Konyu 2022, foto ruang adalah ilustrasi. Data bertanda * berasal dari Google Maps atau artikel daring, termasuk jam tutup, belum dikonfirmasi pemilik.</p>
         <p>Dibuat sebagai contoh penawaran jasa pembuatan website, Desember 2026.</p>
       </div>
     </div>
